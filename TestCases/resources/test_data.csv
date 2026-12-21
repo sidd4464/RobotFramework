@@ -1,0 +1,6 @@
+*** Test Cases ***,${username},${password}
+validUsername,rahulshetty,asdawesd
+InvalidUsername,siddhesh,assdawe
+ValidPassword,asesdasd,learnin123
+InvalidPassword,rahulshetty,4231212131
+SpecialCharacters,!@{@{${!!#${}}}},%%@^&{#
