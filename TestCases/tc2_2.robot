@@ -10,11 +10,14 @@ Resource        resource.robot
 Resource    ../PageObjects/LandingPage.robot
 Resource    ../PageObjects/ShopPage.robot
 Resource    ../PageObjects/DocumentRequest.robot
+Resource    ../PageObjects/ConfirmationPage.robot
 
 *** Variables ***
 ${errorMessageLogin}    css:.alert-danger
 ${proto_commerce_text}    xpath://*[contains(text(),'ProtoCommerce Home')]
-${items}=    iphone X    Samsung Note 8
+@{items}    iphone X    Samsung Note 8
+${country}=    Ind
+${SuccessMessage}=    Success! Thank you! Your order will be delivered in next few weeks :-).
 
 *** Test Cases ***
 
@@ -28,13 +31,24 @@ Validate Login Form and Switch Window Functionality
     Fill the login details and select user option
     LandingPage.Click on the login button
 
-Validate Valid Login Functionality
+Validate Successfull Login and checkout functionality
     LandingPage.Fill the login credentials    ${valid_username}    ${valid_password}
     LandingPage.Click on the login button
+    Sleep    5s
+    #Handle Alert
     ShopPage.Wait until the element is displayed    ${proto_commerce_text}
     ShopPage.Validate the mobile phone list on the page
+    Sleep    3s
     Add Items To Cart And Checkout    ${items}
-    Sleep    10s
+    Wait Until Keyword Succeeds    10s    500ms    ConfirmationPage.Verify that the added items are displayed on the Confirmation page    ${items}
+    ConfirmationPage.Click on checkout button on the confirmation page
+    ConfirmationPage.Enter the country name and select the country from the dropdown    ${country}
+    Sleep    5s
+    ConfirmationPage.Check the terms and conditions checkbox
+    Sleep    2s
+    ConfirmationPage.Click on the Purchase Button
+    Sleep    2s
+    ConfirmationPage.Validate that the Success Message is displayed on the page    ${SuccessMessage}
 
 
 

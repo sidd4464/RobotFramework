@@ -3,7 +3,7 @@ Documentation    Resource file for the test cases
 Library    SeleniumLibrary
 Library    Collections
 Library    String
-Resource    /LandingPage.robot
+Resource    ./LandingPage.robot
 Resource    ../TestCases/resource.robot
 
 *** Variables ***

@@ -14,11 +14,14 @@ class Shop:
 
     @keyword
     def add_items_to_cart_and_checkout(self,items):
-        i =1
         cards = self.driver.get_webelements("css:h4.card-title")
-        for card in cards:
+        selected_count = 0
+        for i, card in enumerate(cards, start=1):
             card_name = card.text
             if card_name in items:
                 self.driver.click_button("xpath:(//div[@class='card-footer']/button)["+str(i)+"]")
+                selected_count += 1
+                self.driver.wait_until_element_contains("css:a.btn-primary", str(selected_count))
 
-        i += 1
+
+        self.driver.click_element("css:a.btn-primary");

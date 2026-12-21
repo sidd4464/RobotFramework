@@ -32,3 +32,4 @@ Select the mobile phone
         ${index}=    Evaluate    ${index} + 1
     END
     Click Button    xpath:(//div[@class='card-footer']/button)[${index}]
+
