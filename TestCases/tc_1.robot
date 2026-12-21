@@ -7,6 +7,7 @@ Test Setup    Open the browser with the website url
 #Test Teardown    Close browser session
 Test Template    Validate Login Functionality     
 Resource        resource.robot
+Resource    ../PageObjects/LandingPage.robot
 
 
 *** Variables ***
@@ -29,11 +30,7 @@ Validate Login Functionality
    Wait Until Element Is Visible    ${errorMessageLogin}
    Close Browser 
 
-Fill the login credentials
-    [Arguments]    ${username}    ${password}
-    Input Text    id:username    ${username}
-    Input Text    id:password    ${password}
-    Click Element    id:terms
+
 
 Click on the login button
     Click Button    id:signInBtn
